@@ -42,16 +42,77 @@ in their native language. Using AI, the system:
 ---
 
 ## 🏗️ System Architecture
-  User (Voice Input)
-      ↓
-  Speech-to-Text Engine
-      ↓
-  NLP & Classification Model
-      ↓
-  Complaint Generator
-      ↓
-  Routing & Notification System
+flowchart TB
+    subgraph CLIENT["1. Presentation Layer"]
+        UI["React Web Application"]
+        CITIZEN["Citizen Interface"]
+        ADMIN["Admin Dashboard"]
+        UI --> CITIZEN
+        UI --> ADMIN
+    end
 
+    subgraph API["2. API Layer — FastAPI"]
+        REST["REST API"]
+        AUTH["Authentication & Authorization"]
+        VALID["Request Validation"]
+        REST --> AUTH
+        REST --> VALID
+    end
+
+    subgraph SERVICES["3. Application Services Layer"]
+        GRIEVANCE["Grievance Management"]
+        SPEECH["Speech Processing Service"]
+        CLASSIFY["Grievance Classification"]
+        GENERATE["Complaint Generation"]
+        ROUTING["Authority Routing"]
+        TRACK["Complaint Tracking"]
+    end
+
+    subgraph AI["4. AI Processing Layer"]
+        STT["Speech-to-Text Engine"]
+        NLP["Multilingual NLP"]
+        MODEL["Classification Model"]
+        LLM["AI Complaint Generation"]
+    end
+
+    subgraph DATA["5. Data Layer"]
+        DB[("MongoDB")]
+        USERS["User Records"]
+        COMPLAINTS["Grievance Records"]
+        AUDIT["Audit Logs"]
+        DB --- USERS
+        DB --- COMPLAINTS
+        DB --- AUDIT
+    end
+
+    CLIENT --> REST
+    VALID --> GRIEVANCE
+    AUTH --> GRIEVANCE
+
+    GRIEVANCE --> SPEECH
+    GRIEVANCE --> CLASSIFY
+    GRIEVANCE --> GENERATE
+    GRIEVANCE --> ROUTING
+    GRIEVANCE --> TRACK
+
+    SPEECH --> STT
+    CLASSIFY --> NLP
+    NLP --> MODEL
+    GENERATE --> LLM
+
+    GRIEVANCE <--> DB
+    TRACK <--> DB
+    ROUTING --> DB
+
+    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef backend fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef ai fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef database fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class UI,CITIZEN,ADMIN frontend
+    class REST,AUTH,VALID,GRIEVANCE,SPEECH,CLASSIFY,GENERATE,ROUTING,TRACK backend
+    class STT,NLP,MODEL,LLM ai
+    class DB,USERS,COMPLAINTS,AUDIT database
 
 
 ---
