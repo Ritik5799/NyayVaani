@@ -42,6 +42,7 @@ in their native language. Using AI, the system:
 ---
 
 ## 🏗️ System Architecture
+```mermaid
 flowchart TB
     subgraph CLIENT["1. Presentation Layer"]
         UI["React Web Application"]
@@ -113,7 +114,7 @@ flowchart TB
     class REST,AUTH,VALID,GRIEVANCE,SPEECH,CLASSIFY,GENERATE,ROUTING,TRACK backend
     class STT,NLP,MODEL,LLM ai
     class DB,USERS,COMPLAINTS,AUDIT database
-
+```
 
 ---
 
