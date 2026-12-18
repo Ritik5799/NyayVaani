@@ -114,7 +114,7 @@ flowchart TB
     class REST,AUTH,VALID,GRIEVANCE,SPEECH,CLASSIFY,GENERATE,ROUTING,TRACK backend
     class STT,NLP,MODEL,LLM ai
     class DB,USERS,COMPLAINTS,AUDIT database
-```
+    ```
 
 ---
 
