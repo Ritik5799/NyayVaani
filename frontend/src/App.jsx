@@ -1,122 +1,137 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react';
+import { BottomNav } from './components/BottomNav';
+import { DashboardIcon, GlobeIcon, MicIcon } from './components/Icons';
+import { getLanguageByCode, LANGUAGES } from './data/languages';
+import { AdminDashboard } from './pages/AdminDashboard';
+import { Home } from './pages/Home';
+import { Status } from './pages/Status';
+import { checkApiHealth } from './services/api';
 
-function App() {
-  const [count, setCount] = useState(0)
+const LANG_STORAGE_KEY = 'nyayvaani_language';
+
+export function App() {
+  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'status' | 'admin'
+  const [languageCode, setLanguageCode] = useState(() => {
+    try {
+      return localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+    } catch {
+      return 'en';
+    }
+  });
+  const [apiOnline, setApiOnline] = useState(true);
+  const [offlineMode, setOfflineMode] = useState(false);
+
+  const language = getLanguageByCode(languageCode);
+  const { ui } = language;
+
+  useEffect(() => {
+    checkApiHealth().then((online) => {
+      setApiOnline(online);
+      setOfflineMode(!online);
+    });
+  }, []);
+
+  const handleLanguageChange = (code) => {
+    setLanguageCode(code);
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, code);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleCycleLanguage = () => {
+    const idx = LANGUAGES.findIndex((l) => l.code === languageCode);
+    const next = LANGUAGES[(idx + 1) % LANGUAGES.length];
+    handleLanguageChange(next.code);
+  };
+
+  const isAdmin = activeTab === 'admin';
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app-shell">
+      <header className="app-header">
+        <div className="app-header-inner">
+          <button
+            type="button"
+            className="brand"
+            onClick={() => setActiveTab('home')}
+          >
+            <span className="brand-mark">
+              <MicIcon size={22} />
+            </span>
+            <span>
+              <div className="brand-title">NyayVaani</div>
+              <div className="brand-subtitle">{ui.tagline}</div>
+            </span>
+          </button>
 
-      <div className="ticks"></div>
+          <div className="header-actions">
+            <span className="status-chip" title="Backend connection status">
+              <span className={`status-dot ${offlineMode || !apiOnline ? 'offline' : ''}`} />
+              {offlineMode || !apiOnline ? ui.localModeBadge : ui.liveApiBadge}
+            </span>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            {!isAdmin && (
+              <button
+                type="button"
+                className="header-btn"
+                onClick={handleCycleLanguage}
+                aria-label="Switch language"
+              >
+                <GlobeIcon size={15} />
+                <span>{language.nativeName}</span>
+              </button>
+            )}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+            <button
+              type="button"
+              className={`header-btn ${isAdmin ? 'active' : ''}`}
+              onClick={() => setActiveTab(isAdmin ? 'home' : 'admin')}
+            >
+              <DashboardIcon size={15} />
+              <span>{isAdmin ? ui.navFile : ui.navAdmin}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className={`app-main ${isAdmin ? 'wide' : ''}`}>
+        {(offlineMode || !apiOnline) && (
+          <div className="offline-banner" role="status">
+            {ui.offlineNotice}
+          </div>
+        )}
+
+        {activeTab === 'home' && (
+          <Home
+            language={language}
+            onChangeLanguage={handleLanguageChange}
+            onOfflineChange={setOfflineMode}
+          />
+        )}
+
+        {activeTab === 'status' && (
+          <Status
+            language={language}
+            onOfflineChange={setOfflineMode}
+          />
+        )}
+
+        {activeTab === 'admin' && (
+          <AdminDashboard onOfflineChange={setOfflineMode} />
+        )}
+      </main>
+
+      {!isAdmin && (
+        <BottomNav
+          activeTab={activeTab}
+          onChangeTab={setActiveTab}
+          ui={ui}
+        />
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;

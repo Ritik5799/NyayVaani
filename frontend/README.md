@@ -1,16 +1,24 @@
-# React + Vite
+# NyayVaani Frontend (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Accessible, mobile-first, voice-first UI for citizens, NGOs, and local authorities.
 
-Currently, two official plugins are available:
+## Features
+- **Multilingual Native-Script Picker (FR2):** Large accessible buttons for English, Hindi (`हिन्दी`), Bengali (`বাংলা`), Marathi (`मराठी`), Tamil (`தமிழ்`), and Telugu (`తెలుగు`) with spoken audio guidance.
+- **Voice-First Recorder (FR1):** Big pulsing mic button, live recording timer, real-time Web Speech API transcription, in-memory `MediaRecorder` audio capture, text fallback, and quick demo phrases.
+- **Privacy by Design:** Explicit badge confirming audio is discarded immediately after processing; client also clears its in-memory `Blob` right after submission.
+- **Structured Ticket Confirmation (FR4 & FR5):** Displays ticket ID, category, assigned department, priority, SLA, confidence, formal printable complaint letter, native-language voice readout (`speechSynthesis`), and 1–5 star citizen satisfaction feedback.
+- **Check Status Page (FR5):** Ticket ID lookup with recent ticket chips, voice status reader, and full status timeline.
+- **Authority & NGO Dashboard:** Live KPI metrics, category breakdown bars, search & multi-filter table, ticket management modal with status update workflow, audit log, and citizen voice update preview.
+- **Offline Preview Fallback:** If the FastAPI backend is temporarily unreachable, the UI continues working in local demo mode backed by `localStorage`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup & Run
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## React Compiler
+By default Vite proxies `/api` and `/health` requests to `http://127.0.0.1:8000`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Notes on Pre-existing Empty Stubs
+The repo originally contained an empty `src/LanguagePicker.jsx` file and an empty `src/componenets/` typo directory; all active components live cleanly under `src/components/`.
