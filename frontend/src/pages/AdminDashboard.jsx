@@ -21,10 +21,12 @@ function priorityBadgeClass(priority) {
 /**
  * Lightweight dashboard for NGOs and local authorities to review, route, and resolve grievances.
  */
-export function AdminDashboard({ onOfflineChange }) {
+export function AdminDashboard({ adminToken, onAdminTokenChange, onOfflineChange }) {
   const [tickets, setTickets] = useState([]);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [adminTokenInput, setAdminTokenInput] = useState(adminToken);
+  const [requestError, setRequestError] = useState('');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [priorityFilter, setPriorityFilter] = useState('');
@@ -45,16 +47,21 @@ export function AdminDashboard({ onOfflineChange }) {
           status: statusFilter,
           priority: priorityFilter,
           category: categoryFilter,
-        }),
-        fetchStats(),
+        }, adminToken),
+        fetchStats(adminToken),
       ]);
       onOfflineChange?.(listRes.offline || statsRes.offline);
       setTickets(listRes.data || []);
       setStats(statsRes.data || null);
+      setRequestError('');
+    } catch (err) {
+      setTickets([]);
+      setStats(null);
+      setRequestError(err.message || 'Could not load admin data.');
     } finally {
       setLoading(false);
     }
-  }, [search, statusFilter, priorityFilter, categoryFilter, onOfflineChange]);
+  }, [search, statusFilter, priorityFilter, categoryFilter, adminToken, onOfflineChange]);
 
   useEffect(() => {
     loadData();
@@ -72,19 +79,31 @@ export function AdminDashboard({ onOfflineChange }) {
     if (!selectedTicket) return;
     setSaving(true);
     try {
-      const { data, offline } = await updateTicketStatus(selectedTicket.ticket_id, {
-        status: nextStatus,
-        note: updateNote,
-        actor: actorName,
-      });
+      const { data, offline } = await updateTicketStatus(
+        selectedTicket.ticket_id,
+        {
+          status: nextStatus,
+          note: updateNote,
+          actor: actorName,
+        },
+        adminToken
+      );
       onOfflineChange?.(offline);
       if (data) {
         setSelectedTicket(data);
         await loadData();
       }
+    } catch (err) {
+      setRequestError(err.message || 'Could not update ticket status.');
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleTokenSubmit = (e) => {
+    e.preventDefault();
+    setRequestError('');
+    onAdminTokenChange(adminTokenInput.trim());
   };
 
   const categoryEntries = stats?.by_category ? Object.entries(stats.by_category) : [];
@@ -103,6 +122,31 @@ export function AdminDashboard({ onOfflineChange }) {
           Refresh
         </button>
       </div>
+
+      <form className="card" onSubmit={handleTokenSubmit} style={{ marginBottom: 18 }}>
+        <label className="field-label" htmlFor="admin-token">
+          Admin token (required when configured)
+        </label>
+        <div className="search-inline">
+          <input
+            id="admin-token"
+            type="password"
+            className="text-input"
+            autoComplete="off"
+            value={adminTokenInput}
+            onChange={(e) => setAdminTokenInput(e.target.value)}
+            placeholder="Enter ADMIN_TOKEN"
+          />
+          <button type="submit" className="btn btn-accent" disabled={loading}>
+            Apply &amp; refresh
+          </button>
+        </div>
+        {requestError && (
+          <div className="error-banner" role="alert">
+            {requestError}
+          </div>
+        )}
+      </form>
 
       {/* KPI Metrics (Success Metrics from requirements.md) */}
       <div className="kpi-grid">

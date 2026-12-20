@@ -13,6 +13,11 @@ function apiUrl(path) {
   return `${API_BASE}${path}`;
 }
 
+async function responseError(res) {
+  const errorData = await res.json().catch(() => ({}));
+  return new Error(errorData.detail || `Server error (${res.status})`);
+}
+
 export function getRecentTicketIds() {
   try {
     const raw = localStorage.getItem(RECENT_TICKETS_KEY);
@@ -270,7 +275,12 @@ export async function fetchTicketStatus(ticketId) {
   }
 }
 
-export async function fetchAllGrievances(filters = {}) {
+function adminHeaders(token) {
+  const normalizedToken = token?.trim();
+  return normalizedToken ? { 'X-Admin-Token': normalizedToken } : {};
+}
+
+export async function fetchAllGrievances(filters = {}, adminToken = '') {
   const params = new URLSearchParams();
   if (filters.status) params.set('status', filters.status);
   if (filters.category) params.set('category', filters.category);
@@ -279,8 +289,10 @@ export async function fetchAllGrievances(filters = {}) {
   const query = params.toString() ? `?${params.toString()}` : '';
 
   try {
-    const res = await fetch(apiUrl(`/api/grievances${query}`));
-    if (!res.ok) throw new Error(`Server error (${res.status})`);
+    const res = await fetch(apiUrl(`/api/grievances${query}`), {
+      headers: adminHeaders(adminToken),
+    });
+    if (!res.ok) throw await responseError(res);
     return { data: await res.json(), offline: false };
   } catch (err) {
     if (err instanceof TypeError || err.message.includes('Failed to fetch')) {
@@ -300,14 +312,17 @@ export async function fetchAllGrievances(filters = {}) {
   }
 }
 
-export async function updateTicketStatus(ticketId, { status, note, actor }) {
+export async function updateTicketStatus(ticketId, { status, note, actor }, adminToken = '') {
   try {
     const res = await fetch(apiUrl(`/api/grievances/${encodeURIComponent(ticketId)}/status`), {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...adminHeaders(adminToken),
+      },
       body: JSON.stringify({ status, note, actor }),
     });
-    if (!res.ok) throw new Error(`Server error (${res.status})`);
+    if (!res.ok) throw await responseError(res);
     return { data: await res.json(), offline: false };
   } catch (err) {
     if (err instanceof TypeError || err.message.includes('Failed to fetch')) {
@@ -355,12 +370,17 @@ export async function submitFeedback(ticketId, rating, comment = '') {
   }
 }
 
-export async function fetchStats() {
+export async function fetchStats(adminToken = '') {
   try {
-    const res = await fetch(apiUrl('/api/stats'));
-    if (!res.ok) throw new Error(`Server error (${res.status})`);
+    const res = await fetch(apiUrl('/api/stats'), {
+      headers: adminHeaders(adminToken),
+    });
+    if (!res.ok) throw await responseError(res);
     return { data: await res.json(), offline: false };
-  } catch {
+  } catch (err) {
+    if (!(err instanceof TypeError) && !err.message.includes('Failed to fetch')) {
+      throw err;
+    }
     const list = getOfflineTickets();
     const by_status = {};
     const by_category = {};

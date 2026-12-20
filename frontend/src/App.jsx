@@ -13,6 +13,7 @@ export function App() {
   const [languageCode, setLanguageCode] = useState('en');
   const [apiOnline, setApiOnline] = useState(null);
   const [offlineMode, setOfflineMode] = useState(false);
+  const [adminToken, setAdminToken] = useState('');
 
   const language =
     LANGUAGES.find((item) => item.code === languageCode) || LANGUAGES[0];
@@ -102,7 +103,11 @@ export function App() {
           />
         )}
         {activeTab === 'admin' && (
-          <AdminDashboard onOfflineChange={setOfflineMode} />
+          <AdminDashboard
+            adminToken={adminToken}
+            onAdminTokenChange={setAdminToken}
+            onOfflineChange={setOfflineMode}
+          />
         )}
       </main>
 
