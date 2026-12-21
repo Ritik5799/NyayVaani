@@ -1,0 +1,46 @@
+[
+  {"id": "water-en-1", "language": "en", "expected_category": "Water Supply & Sanitation", "text": "Tap water has not reached our street for three days."},
+  {"id": "water-hi-1", "language": "hi", "expected_category": "Water Supply & Sanitation", "text": "हमारे मोहल्ले में तीन दिन से नल का पानी नहीं आ रहा है।"},
+  {"id": "water-bn-1", "language": "bn", "expected_category": "Water Supply & Sanitation", "text": "আমাদের পাড়ায় তিন দিন ধরে পানীয় জল আসছে না।"},
+  {"id": "water-mr-1", "language": "mr", "expected_category": "Water Supply & Sanitation", "text": "आमच्या भागात नळाला पाणी येत नाही आणि गटार तुंबले आहे."},
+
+  {"id": "electricity-en-1", "language": "en", "expected_category": "Electricity & Power", "text": "The transformer is damaged and our area has no electricity."},
+  {"id": "electricity-hi-1", "language": "hi", "expected_category": "Electricity & Power", "text": "हमारी गली में बिजली नहीं है और ट्रांसफार्मर खराब है।"},
+  {"id": "electricity-ta-1", "language": "ta", "expected_category": "Electricity & Power", "text": "எங்கள் பகுதியில் மின்சாரம் இல்லை, மின்கம்பமும் சேதமடைந்துள்ளது."},
+  {"id": "electricity-te-1", "language": "te", "expected_category": "Electricity & Power", "text": "మా వీధిలో విద్యుత్ సరఫరా లేదు, ట్రాన్స్‌ఫార్మర్ పనిచేయడం లేదు."},
+
+  {"id": "roads-en-1", "language": "en", "expected_category": "Roads & Infrastructure", "text": "Deep potholes have made the road near the bus stop unsafe."},
+  {"id": "roads-hi-1", "language": "hi", "expected_category": "Roads & Infrastructure", "text": "मुख्य सड़क पर बड़े गड्ढे हैं और पुल की मरम्मत जरूरी है।"},
+  {"id": "roads-bn-1", "language": "bn", "expected_category": "Roads & Infrastructure", "text": "বাজারের রাস্তার বড় গর্তে চলাচল কঠিন হয়ে পড়েছে।"},
+  {"id": "roads-mr-1", "language": "mr", "expected_category": "Roads & Infrastructure", "text": "मुख्य रस्त्यावर मोठे खड्डे पडले आहेत आणि पूल दुरुस्त करावा."},
+
+  {"id": "health-en-1", "language": "en", "expected_category": "Healthcare & Hospitals", "text": "The district hospital has no doctor available to treat patients."},
+  {"id": "health-bn-1", "language": "bn", "expected_category": "Healthcare & Hospitals", "text": "হাসপাতালে ডাক্তার নেই, রোগীরা ওষুধ পাচ্ছেন না।"},
+  {"id": "health-ta-1", "language": "ta", "expected_category": "Healthcare & Hospitals", "text": "அரசு மருத்துவமனையில் மருத்துவரும் மருந்தும் இல்லை."},
+  {"id": "health-te-1", "language": "te", "expected_category": "Healthcare & Hospitals", "text": "ప్రభుత్వ ఆసుపత్రిలో డాక్టర్, మందులు అందుబాటులో లేవు."},
+
+  {"id": "education-en-1", "language": "en", "expected_category": "Education & Schools", "text": "Our school has no teacher and students have not received books."},
+  {"id": "education-hi-1", "language": "hi", "expected_category": "Education & Schools", "text": "स्कूल में शिक्षक नहीं आते और बच्चों को किताबें नहीं मिलीं।"},
+  {"id": "education-mr-1", "language": "mr", "expected_category": "Education & Schools", "text": "शाळेत शिक्षक नाहीत आणि विद्यार्थ्यांना पुस्तके मिळाली नाहीत."},
+  {"id": "education-te-1", "language": "te", "expected_category": "Education & Schools", "text": "మా పాఠశాలలో ఉపాధ్యాయుడు లేరు, విద్యార్థులకు పుస్తకాలు అందలేదు."},
+
+  {"id": "safety-hi-1", "language": "hi", "expected_category": "Public Safety & Police", "text": "पुलिस थाने में चोरी की रिपोर्ट दर्ज नहीं की गई।"},
+  {"id": "safety-bn-1", "language": "bn", "expected_category": "Public Safety & Police", "text": "পুলিশে চুরির অভিযোগ জানিয়েও কোনো ব্যবস্থা হয়নি।"},
+  {"id": "safety-mr-1", "language": "mr", "expected_category": "Public Safety & Police", "text": "पोलिस ठाण्यात चोरीची तक्रार नोंदवूनही कारवाई झाली नाही."},
+  {"id": "safety-ta-1", "language": "ta", "expected_category": "Public Safety & Police", "text": "காவல்துறையிடம் திருட்டு புகார் அளித்தும் நடவடிக்கை இல்லை."},
+
+  {"id": "ration-en-1", "language": "en", "expected_category": "Ration & Welfare Schemes", "text": "Ration card holders in our village have not received their monthly grain."},
+  {"id": "ration-bn-1", "language": "bn", "expected_category": "Ration & Welfare Schemes", "text": "রেশন কার্ড থাকা সত্ত্বেও এই মাসে চাল পাইনি।"},
+  {"id": "ration-ta-1", "language": "ta", "expected_category": "Ration & Welfare Schemes", "text": "ரேஷன் கடையில் இந்த மாதம் அரிசி வழங்கப்படவில்லை."},
+  {"id": "ration-te-1", "language": "te", "expected_category": "Ration & Welfare Schemes", "text": "రేషన్ కార్డు ఉన్నా ఈ నెల బియ్యం ఇవ్వలేదు."},
+
+  {"id": "waste-hi-1", "language": "hi", "expected_category": "Waste Management & Cleanliness", "text": "गली में कचरा कई दिनों से नहीं उठा और मच्छर बढ़ गए हैं।"},
+  {"id": "waste-mr-1", "language": "mr", "expected_category": "Waste Management & Cleanliness", "text": "आमच्या परिसरात कचरा साचला आहे आणि दुर्गंधी येत आहे."},
+  {"id": "waste-ta-1", "language": "ta", "expected_category": "Waste Management & Cleanliness", "text": "எங்கள் தெருவில் குப்பை அகற்றப்படவில்லை, துர்நாற்றம் வீசுகிறது."},
+  {"id": "waste-te-1", "language": "te", "expected_category": "Waste Management & Cleanliness", "text": "మా వీధిలో చెత్త పేరుకుపోయి దుర్వాసన వస్తోంది."},
+
+  {"id": "general-bn-1", "language": "bn", "expected_category": "General Civic Issue", "text": "স্থানীয় নাগরিক সভার সময়সূচি সন্ধ্যায় পরিবর্তন করা হোক।"},
+  {"id": "general-mr-1", "language": "mr", "expected_category": "General Civic Issue", "text": "नागरिक सभेची वेळ संध्याकाळी ठेवावी अशी विनंती आहे."},
+  {"id": "general-ta-1", "language": "ta", "expected_category": "General Civic Issue", "text": "பொது மக்கள் கூட்டத்தின் நேரத்தை மாலைக்கு மாற்ற வேண்டும்."},
+  {"id": "general-te-1", "language": "te", "expected_category": "General Civic Issue", "text": "ప్రజా సమావేశ సమయాన్ని సాయంత్రానికి మార్చాలని కోరుతున్నాము."}
+]

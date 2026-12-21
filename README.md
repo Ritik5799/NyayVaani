@@ -34,7 +34,7 @@ in their native language. Using AI, the system:
 ## 🎯 Key Features
 - 🎙️ **Voice-Based Grievance Submission**
 - 🌐 **Multilingual & Local Language Support**
-- 🧠 **AI-Powered Grievance Classification**
+- 🧠 **Multilingual Grievance Classification**
 - 📝 **Automatic Formal Complaint Generation**
 - 🔔 **Voice/Text-Based Status Updates**
 - 📱 **Accessible on Low-End Devices**
@@ -120,8 +120,8 @@ flowchart TB
 
 ## 🤖 AI Components Used
 - Speech-to-Text for voice input processing
-- NLP models for intent detection and grievance categorization
-- Text generation models for structured complaint creation
+- Weighted multilingual keyword rules for category and department routing; this is a rule-based classifier, not a trained model
+- Template-based formal complaint generation from the transcript and routing details
 
 ---
 

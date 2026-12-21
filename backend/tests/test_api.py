@@ -5,9 +5,13 @@ from __future__ import annotations
 import os
 import sys
 import unittest
+from collections import Counter
+from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
+from evaluation.evaluate_classifier import evaluate_cases, load_cases
 from app.services.complaint_generator import (
     build_confirmation_voice_message,
     build_status_voice_message,
@@ -18,6 +22,55 @@ from app.services.speech_service import AudioValidationError, process_voice_inpu
 
 
 class TestNyayVaaniCore(unittest.TestCase):
+    def test_classifier_evaluation_corpus_is_balanced(self):
+        cases = load_cases()
+        self.assertEqual(len(cases), 36)
+        self.assertEqual(
+            Counter(case["language"] for case in cases),
+            {"en": 6, "hi": 6, "bn": 6, "mr": 6, "ta": 6, "te": 6},
+        )
+        self.assertEqual(
+            Counter(case["expected_category"] for case in cases),
+            {
+                "Water Supply & Sanitation": 4,
+                "Electricity & Power": 4,
+                "Roads & Infrastructure": 4,
+                "Healthcare & Hospitals": 4,
+                "Education & Schools": 4,
+                "Public Safety & Police": 4,
+                "Ration & Welfare Schemes": 4,
+                "Waste Management & Cleanliness": 4,
+                "General Civic Issue": 4,
+            },
+        )
+
+    def test_classifier_evaluator_reports_errors_and_calibration(self):
+        cases = [
+            {
+                "id": "water",
+                "language": "en",
+                "text": "water issue",
+                "expected_category": "Water Supply & Sanitation",
+            },
+            {
+                "id": "electricity",
+                "language": "en",
+                "text": "electricity issue",
+                "expected_category": "Electricity & Power",
+            },
+        ]
+        predictions = [
+            SimpleNamespace(category="Water Supply & Sanitation", confidence=0.9),
+            SimpleNamespace(category="Water Supply & Sanitation", confidence=0.6),
+        ]
+        with patch("evaluation.evaluate_classifier.classify_grievance", side_effect=predictions):
+            metrics = evaluate_cases(cases)
+
+        self.assertEqual(metrics["accuracy"], 0.5)
+        self.assertEqual(metrics["per_category"]["Electricity & Power"]["recall"], 0.0)
+        self.assertEqual(metrics["confusion_matrix"]["Electricity & Power"]["Water Supply & Sanitation"], 1)
+        self.assertAlmostEqual(metrics["confidence"]["expected_calibration_error"], 0.35)
+
     def test_classify_english_water_high_priority(self):
         result = classify_grievance("No drinking water supply for three days and pipeline is leaking urgently")
         self.assertEqual(result.category, "Water Supply & Sanitation")
