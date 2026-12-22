@@ -8,6 +8,10 @@ needing to write, type, or navigate complex bureaucratic systems.
 > **Speak your concern. NyayVaani ensures it reaches the right authority.**
 
 ---
+## 🚀 Live Demo
+🔗 **[Try NyayVaani Live](https://nyay-vaani-sigma.vercel.app/)**
+
+---
 
 ## 🚨 Problem Statement
 A large number of citizens struggle to report civic and institutional issues due to:
@@ -141,8 +145,6 @@ flowchart TB
 
 ---
 
-🏆 Hackathon Track
-  -Student Track – AI for Communities, Access & Public Impact
+## 📄 License
+This project is licensed under the **MIT License** — feel free to use, modify, and build upon it for educational and non-commercial purposes.
 
-Team
-Built with ❤️ to ensure every citizen’s voice reaches justice.
