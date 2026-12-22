@@ -53,14 +53,17 @@ export function App() {
           </button>
 
           <div className="header-actions">
-            <span className={`status-chip ${apiOnline === false ? '' : ''}`}>
-              <span className={`status-dot ${offlineMode || apiOnline === false ? 'offline' : ''}`} />
-              {offlineMode || apiOnline === false
-                ? language.ui.localModeBadge
-                : apiOnline === true
-                  ? language.ui.liveApiBadge
+            <span className="status-chip">
+              <span
+                className={`status-dot ${apiOnline === false ? 'offline' : ''}`}
+              />
+              {apiOnline === true
+                ? language.ui.liveApiBadge
+                : apiOnline === false
+                  ? language.ui.localModeBadge
                   : 'Checking API…'}
             </span>
+
             <button
               type="button"
               className={`header-btn ${activeTab === 'status' ? 'active' : ''}`}
