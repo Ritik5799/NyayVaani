@@ -216,7 +216,7 @@ class GrievanceRepository:
             try:
                 from pymongo import MongoClient
 
-                client = MongoClient(settings.mongodb_uri, serverSelectionTimeoutMS=2500)
+                client = MongoClient(settings.mongodb_uri, serverSelectionTimeoutMS=15000,connectTimeoutMS=10000)
                 client.admin.command("ping")
                 db = client[settings.mongodb_db_name]
                 self._mongo_collection = db["grievances"]
@@ -405,3 +405,8 @@ class GrievanceRepository:
 
 
 repository = GrievanceRepository()
+
+print("================================")
+print("NYAYVAANI DATABASE STATUS")
+print("Database Backend:", repository.backend_name)
+print("================================")
