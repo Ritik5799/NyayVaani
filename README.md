@@ -47,77 +47,83 @@ in their native language. Using AI, the system:
 
 ## 🏗️ System Architecture
 ```mermaid
+
 flowchart TB
-    subgraph CLIENT["1. Presentation Layer"]
-        UI["React Web Application"]
-        CITIZEN["Citizen Interface"]
+    USER["Citizen / Administrator"]
+
+    subgraph FRONTEND["Presentation Layer — React 19 + Vite"]
+        HOME["Home / Grievance Submission"]
+        VOICE["VoiceRecorder"]
+        LANG["LanguagePicker"]
+        STATUS["Complaint Status"]
         ADMIN["Admin Dashboard"]
-        UI --> CITIZEN
-        UI --> ADMIN
+        API_CLIENT["API Service"]
+        BROWSER_STT["Browser Speech Recognition"]
+        BROWSER_TTS["Browser Speech Synthesis"]
+
+        HOME --> VOICE
+        HOME --> LANG
+        STATUS --> BROWSER_TTS
+        VOICE --> BROWSER_STT
+        HOME --> API_CLIENT
+        STATUS --> API_CLIENT
+        ADMIN --> API_CLIENT
     end
 
-    subgraph API["2. API Layer — FastAPI"]
-        REST["REST API"]
-        AUTH["Authentication & Authorization"]
-        VALID["Request Validation"]
-        REST --> AUTH
-        REST --> VALID
+    subgraph BACKEND["Backend Layer — FastAPI"]
+        ROUTES["Grievance API Routes"]
+        MODELS["Pydantic Schemas"]
+        GRIEVANCE["Grievance Service"]
+        SPEECH["Speech Service"]
+        CLASSIFIER["Multilingual Rule-Based Classifier"]
+        GENERATOR["Template-Based Complaint Generator"]
+        STATS["Statistics & Feedback"]
+
+        ROUTES --> MODELS
+        MODELS --> GRIEVANCE
+        GRIEVANCE --> SPEECH
+        GRIEVANCE --> CLASSIFIER
+        GRIEVANCE --> GENERATOR
+        ROUTES --> STATS
     end
 
-    subgraph SERVICES["3. Application Services Layer"]
-        GRIEVANCE["Grievance Management"]
-        SPEECH["Speech Processing Service"]
-        CLASSIFY["Grievance Classification"]
-        GENERATE["Complaint Generation"]
-        ROUTING["Authority Routing"]
-        TRACK["Complaint Tracking"]
+    subgraph SPEECH_LAYER["Speech Processing"]
+        AUDIO["Audio Upload"]
+        WHISPER["Optional OpenAI Whisper API"]
+        TRANSCRIPT["Transcribed Text"]
+        AUDIO --> WHISPER
+        WHISPER --> TRANSCRIPT
     end
 
-    subgraph AI["4. AI Processing Layer"]
-        STT["Speech-to-Text Engine"]
-        NLP["Multilingual NLP"]
-        MODEL["Classification Model"]
-        LLM["AI Complaint Generation"]
+    subgraph DATA["Persistence Layer"]
+        REPOSITORY["GrievanceRepository"]
+        SQLITE[("SQLite — Default")]
+        MONGO[("MongoDB — Optional")]
+        REPOSITORY --> SQLITE
+        REPOSITORY --> MONGO
     end
 
-    subgraph DATA["5. Data Layer"]
-        DB[("MongoDB")]
-        USERS["User Records"]
-        COMPLAINTS["Grievance Records"]
-        AUDIT["Audit Logs"]
-        DB --- USERS
-        DB --- COMPLAINTS
-        DB --- AUDIT
-    end
+    USER --> HOME
+    USER --> STATUS
+    USER --> ADMIN
 
-    CLIENT --> REST
-    VALID --> GRIEVANCE
-    AUTH --> GRIEVANCE
+    API_CLIENT --> ROUTES
+    BROWSER_STT --> GRIEVANCE
+    SPEECH --> AUDIO
+    TRANSCRIPT --> GRIEVANCE
 
-    GRIEVANCE --> SPEECH
-    GRIEVANCE --> CLASSIFY
-    GRIEVANCE --> GENERATE
-    GRIEVANCE --> ROUTING
-    GRIEVANCE --> TRACK
-
-    SPEECH --> STT
-    CLASSIFY --> NLP
-    NLP --> MODEL
-    GENERATE --> LLM
-
-    GRIEVANCE <--> DB
-    TRACK <--> DB
-    ROUTING --> DB
+    GRIEVANCE --> REPOSITORY
+    STATS --> REPOSITORY
 
     classDef frontend fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef backend fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef ai fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef speech fill:#f3e8ff,stroke:#9333ea,color:#581c87
     classDef database fill:#fef3c7,stroke:#d97706,color:#78350f
 
-    class UI,CITIZEN,ADMIN frontend
-    class REST,AUTH,VALID,GRIEVANCE,SPEECH,CLASSIFY,GENERATE,ROUTING,TRACK backend
-    class STT,NLP,MODEL,LLM ai
-    class DB,USERS,COMPLAINTS,AUDIT database
+    class HOME,VOICE,LANG,STATUS,ADMIN,API_CLIENT,BROWSER_STT,BROWSER_TTS frontend
+    class ROUTES,MODELS,GRIEVANCE,SPEECH,CLASSIFIER,GENERATOR,STATS backend
+    class AUDIO,WHISPER,TRANSCRIPT speech
+    class REPOSITORY,SQLITE,MONGO database
 ```
 
 ---
